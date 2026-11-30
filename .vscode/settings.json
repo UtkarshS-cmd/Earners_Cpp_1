@@ -2,6 +2,6 @@
     "code-runner.cwd": "$dir",
     "code-runner.runInTerminal": true,
     "code-runner.executorMap": {
-        "cpp": "g++ \"$fileName\" -o \"$fileNameWithoutExt.exe\"; if ($LASTEXITCODE -eq 0) { & \".\\$fileNameWithoutExt.exe\" }"
+        "cpp": "g++ \"$fullFileName\" -o \"$dirWithoutTrailingSlash\\$fileNameWithoutExt.exe\"; if ($LASTEXITCODE -eq 0) { & \"$dirWithoutTrailingSlash\\$fileNameWithoutExt.exe\" }"
     }
 }
