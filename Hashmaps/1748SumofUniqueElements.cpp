@@ -1,0 +1,39 @@
+#include <map>
+#include <vector>
+
+using namespace std;
+
+class Solution {
+public:
+    int sumOfUnique(vector<int>& nums) {
+        /*
+        int sum = 0;
+        for (int i = 0; i < nums.size(); ++i) {
+            int count = 0;
+            for (int j = 0; j < nums.size(); ++j) {
+                if (nums[i] == nums[j]) {
+                    ++count;
+                }
+            }
+            if (count == 1) {
+                sum += nums[i];
+            }
+        }
+        return sum;
+        */
+
+        map<int, int> frequency;
+        for (int element : nums) {
+            ++frequency[element];
+        }
+
+        int sum = 0;
+        for (const auto& entry : frequency) {
+            if (entry.second == 1) {
+                sum += entry.first;
+            }
+        }
+
+        return sum;
+    }
+};
